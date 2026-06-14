@@ -1,0 +1,46 @@
+[
+  {
+    "screenId": "358f2baf3a934b8395e53573d34b5462",
+    "title": "Record Editor - Product",
+    "htmlFile": "358f2baf3a934b8395e53573d34b5462.html",
+    "deviceType": "DESKTOP",
+    "htmlUrl": "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ8Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpbCiVodG1sX2ZiMDZmZWJiMDg0NDRlOGZhNWIxZWVlODY5YzM0NTFlEgsSBxCN19Wi9xcYAZIBJAoKcHJvamVjdF9pZBIWQhQxMTczMDQ2OTAxODE2MDA5NDE4OQ&filename=&opi=96797242",
+    "localHtml": "/Users/setrox/projects/stacklens-canary-utility-3-cc8d2ad3/stitch/358f2baf3a934b8395e53573d34b5462.html",
+    "surfaceIds": [
+      "SURF_RECORD_EDITOR"
+    ]
+  },
+  {
+    "screenId": "63fa44a21dc949efaa929d9acbac1785",
+    "title": "Empty and Error Recovery - Product",
+    "htmlFile": "63fa44a21dc949efaa929d9acbac1785.html",
+    "deviceType": "DESKTOP",
+    "htmlUrl": "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ8Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpbCiVodG1sX2QzODYwOTg4ZGNiMTQ3YTRhOGU4MDI4ZGQwZjgyNTRkEgsSBxCN19Wi9xcYAZIBJAoKcHJvamVjdF9pZBIWQhQxMTczMDQ2OTAxODE2MDA5NDE4OQ&filename=&opi=96797242",
+    "localHtml": "/Users/setrox/projects/stacklens-canary-utility-3-cc8d2ad3/stitch/63fa44a21dc949efaa929d9acbac1785.html",
+    "surfaceIds": [
+      "SURF_EMPTY_AND_ERROR_RECOVERY"
+    ]
+  },
+  {
+    "screenId": "52ed1a7c34084d20876c5c8f89954035",
+    "title": "Record Operations - Product",
+    "htmlFile": "52ed1a7c34084d20876c5c8f89954035.html",
+    "deviceType": "DESKTOP",
+    "htmlUrl": "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ8Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpbCiVodG1sXzIyNzE1MTA5ODkxNTQxMzBhNWZhYzgzOWJhM2E1NmRlEgsSBxCN19Wi9xcYAZIBJAoKcHJvamVjdF9pZBIWQhQxMTczMDQ2OTAxODE2MDA5NDE4OQ&filename=&opi=96797242",
+    "localHtml": "/Users/setrox/projects/stacklens-canary-utility-3-cc8d2ad3/stitch/52ed1a7c34084d20876c5c8f89954035.html",
+    "surfaceIds": [
+      "SURF_RECORD_OPERATIONS"
+    ]
+  },
+  {
+    "screenId": "d3068a21225a4a2487da193b818180f8",
+    "title": "Insights - Product",
+    "htmlFile": "d3068a21225a4a2487da193b818180f8.html",
+    "deviceType": "DESKTOP",
+    "htmlUrl": "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ8Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpbCiVodG1sXzQ1MjZiMmNlY2UxZDQ5YWZhNTRlMTMzNzFjOGQwNjA3EgsSBxCN19Wi9xcYAZIBJAoKcHJvamVjdF9pZBIWQhQxMTczMDQ2OTAxODE2MDA5NDE4OQ&filename=&opi=96797242",
+    "localHtml": "/Users/setrox/projects/stacklens-canary-utility-3-cc8d2ad3/stitch/d3068a21225a4a2487da193b818180f8.html",
+    "surfaceIds": [
+      "SURF_INSIGHTS"
+    ]
+  }
+]

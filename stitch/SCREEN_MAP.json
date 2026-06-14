@@ -1,0 +1,38 @@
+[
+  {
+    "screenId": "358f2baf3a934b8395e53573d34b5462",
+    "name": "Record Editor - Product",
+    "type": "form",
+    "description": "Record Editor - Product screen",
+    "surfaceIds": [
+      "SURF_RECORD_EDITOR"
+    ]
+  },
+  {
+    "screenId": "63fa44a21dc949efaa929d9acbac1785",
+    "name": "Empty and Error Recovery - Product",
+    "type": "error",
+    "description": "Empty and Error Recovery - Product screen",
+    "surfaceIds": [
+      "SURF_EMPTY_AND_ERROR_RECOVERY"
+    ]
+  },
+  {
+    "screenId": "52ed1a7c34084d20876c5c8f89954035",
+    "name": "Record Operations - Product",
+    "type": "app-screen",
+    "description": "Record Operations - Product screen",
+    "surfaceIds": [
+      "SURF_RECORD_OPERATIONS"
+    ]
+  },
+  {
+    "screenId": "d3068a21225a4a2487da193b818180f8",
+    "name": "Insights - Product",
+    "type": "app-screen",
+    "description": "Insights - Product screen",
+    "surfaceIds": [
+      "SURF_INSIGHTS"
+    ]
+  }
+]

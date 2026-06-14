@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>StackLens - Record Editor</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-tint": "#005ac2",
+                    "surface-bright": "#f9f9ff",
+                    "primary-fixed-dim": "#adc6ff",
+                    "on-surface": "#191b22",
+                    "outline": "#727784",
+                    "secondary": "#545f72",
+                    "on-primary-fixed": "#001a41",
+                    "tertiary-fixed": "#ffdbcd",
+                    "on-tertiary-fixed": "#360f00",
+                    "surface-container-low": "#f2f3fc",
+                    "primary-fixed": "#d8e2ff",
+                    "primary": "#004597",
+                    "on-error-container": "#93000a",
+                    "surface-container-highest": "#e1e2eb",
+                    "surface-variant": "#e1e2eb",
+                    "on-primary-fixed-variant": "#004494",
+                    "on-secondary-container": "#586377",
+                    "on-primary-container": "#cddbff",
+                    "background": "#f9f9ff",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-fixed-dim": "#bcc7dd",
+                    "on-tertiary-container": "#ffd1bf",
+                    "tertiary-fixed-dim": "#ffb597",
+                    "surface-dim": "#d8d9e3",
+                    "secondary-container": "#d5e0f7",
+                    "surface-container": "#ecedf7",
+                    "on-tertiary": "#ffffff",
+                    "inverse-primary": "#adc6ff",
+                    "inverse-surface": "#2e3037",
+                    "on-secondary": "#ffffff",
+                    "inverse-on-surface": "#eff0f9",
+                    "tertiary": "#802e00",
+                    "surface-container-high": "#e7e7f1",
+                    "surface": "#f9f9ff",
+                    "primary-container": "#005cc5",
+                    "on-tertiary-fixed-variant": "#7d2d00",
+                    "on-surface-variant": "#424753",
+                    "tertiary-container": "#a63f02",
+                    "on-secondary-fixed": "#111c2c",
+                    "on-background": "#191b22",
+                    "error": "#ba1a1a",
+                    "error-container": "#ffdad6",
+                    "on-secondary-fixed-variant": "#3c475a",
+                    "secondary-fixed": "#d8e3fa",
+                    "on-error": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "outline-variant": "#c2c6d5"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "lg": "16px",
+                    "md": "12px",
+                    "gutter": "12px",
+                    "xs": "4px",
+                    "sm": "8px",
+                    "base": "4px",
+                    "xl": "24px",
+                    "margin": "16px"
+            },
+            "fontFamily": {
+                    "headline-lg": [
+                            "Inter"
+                    ],
+                    "body-sm": [
+                            "Inter"
+                    ],
+                    "metadata": [
+                            "Inter"
+                    ],
+                    "body-base": [
+                            "Inter"
+                    ],
+                    "label-mono": [
+                            "JetBrains Mono"
+                    ],
+                    "headline-md": [
+                            "Inter"
+                    ]
+            },
+            "fontSize": {
+                    "headline-lg": [
+                            "20px",
+                            {
+                                    "lineHeight": "28px",
+                                    "letterSpacing": "-0.01em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "body-sm": [
+                            "13px",
+                            {
+                                    "lineHeight": "18px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "metadata": [
+                            "12px",
+                            {
+                                    "lineHeight": "16px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "body-base": [
+                            "14px",
+                            {
+                                    "lineHeight": "20px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "label-mono": [
+                            "12px",
+                            {
+                                    "lineHeight": "16px",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "headline-md": [
+                            "16px",
+                            {
+                                    "lineHeight": "24px",
+                                    "letterSpacing": "-0.01em",
+                                    "fontWeight": "600"
+                            }
+                    ]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #F8F9FA;
+        }
+        /* Custom scrollbar for tables/content if needed to match sleek style */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c2c6d5; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #727784; 
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-base antialiased flex h-screen overflow-hidden">
+<!-- TopNavBar (Mobile Only) -->
+<nav class="md:hidden flex justify-between items-center w-full px-margin h-12 sticky top-0 z-50 bg-surface-container-lowest border-b border-outline-variant flat no shadows">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary text-xl">lens</span>
+<span class="text-headline-md font-headline-md font-bold text-primary tracking-tight">StackLens</span>
+</div>
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer" data-icon="search">search</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer" data-icon="menu">menu</span>
+</div>
+</nav>
+<!-- SideNavBar (Desktop Only) -->
+<aside class="hidden md:flex fixed left-0 top-0 h-full flex-col p-md gap-base z-40 bg-surface-container-low border-r border-outline-variant docked w-64">
+<!-- Header -->
+<div class="flex items-center gap-sm px-sm py-md mb-xl">
+<div class="w-8 h-8 rounded-DEFAULT bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-sm" data-icon="lens">lens</span>
+</div>
+<div>
+<h1 class="text-headline-md font-headline-md text-primary tracking-tight leading-tight">StackLens</h1>
+<p class="text-metadata font-metadata text-on-surface-variant">Utility 3 Canary</p>
+</div>
+</div>
+<!-- CTA -->
+<div class="px-sm mb-lg">
+<button class="w-full flex items-center justify-center gap-xs bg-primary text-on-primary h-[36px] rounded-DEFAULT hover:bg-primary-container transition-colors cursor-pointer active:scale-95 duration-150">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+<span class="text-label-mono font-label-mono">Create Record</span>
+</button>
+</div>
+<!-- Main Nav -->
+<nav class="flex-1 flex flex-col gap-xs">
+<a class="flex items-center gap-md px-sm py-sm text-on-surface-variant hover:bg-surface-container-high transition-all cursor-pointer active:scale-95 duration-150 rounded-DEFAULT" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="monitoring" style="stroke-width: 1.5px;">monitoring</span>
+<span class="text-label-mono font-label-mono">Operations</span>
+</a>
+<a class="flex items-center gap-md px-sm py-sm text-on-surface-variant hover:bg-surface-container-high transition-all cursor-pointer active:scale-95 duration-150 rounded-DEFAULT" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="analytics" style="stroke-width: 1.5px;">analytics</span>
+<span class="text-label-mono font-label-mono">Insights</span>
+</a>
+<!-- Active State -->
+<a class="flex items-center gap-md px-sm py-sm bg-secondary-container text-on-secondary-container font-bold rounded-lg cursor-pointer active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="edit_note" data-weight="fill" style="font-variation-settings: 'FILL' 1; stroke-width: 1.5px;">edit_note</span>
+<span class="text-label-mono font-label-mono">Editor</span>
+</a>
+</nav>
+<!-- Footer Nav -->
+<div class="mt-auto flex flex-col gap-xs pt-md border-t border-outline-variant">
+<a class="flex items-center gap-md px-sm py-sm text-on-surface-variant hover:bg-surface-container-high transition-all cursor-pointer active:scale-95 duration-150 rounded-DEFAULT" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="lan" style="stroke-width: 1.5px;">lan</span>
+<span class="text-label-mono font-label-mono">System Status</span>
+</a>
+<a class="flex items-center gap-md px-sm py-sm text-on-surface-variant hover:bg-surface-container-high transition-all cursor-pointer active:scale-95 duration-150 rounded-DEFAULT" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="settings" style="stroke-width: 1.5px;">settings</span>
+<span class="text-label-mono font-label-mono">Settings</span>
+</a>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="flex-1 flex flex-col md:ml-64 w-full overflow-y-auto bg-background">
+<!-- Header Section -->
+<header class="px-xl py-lg border-b border-outline-variant bg-surface-container-lowest sticky top-0 z-30 flex justify-between items-center">
+<div>
+<div class="flex items-center gap-xs text-on-surface-variant mb-xs">
+<span class="text-metadata font-metadata hover:text-primary cursor-pointer">Operations</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-metadata font-metadata">Editor</span>
+</div>
+<h2 class="text-headline-lg font-headline-lg text-on-surface">Record Editor</h2>
+</div>
+<!-- Actions -->
+<div class="flex items-center gap-md">
+<button class="px-lg h-[36px] flex items-center justify-center border border-outline text-on-surface rounded-DEFAULT hover:bg-surface-container-low transition-colors cursor-pointer text-label-mono font-label-mono">
+                    Cancel
+                </button>
+<button class="px-lg h-[36px] flex items-center justify-center bg-primary text-on-primary rounded-DEFAULT hover:bg-primary-container transition-colors cursor-pointer text-label-mono font-label-mono gap-sm shadow-sm">
+<span class="material-symbols-outlined text-[16px]">save</span>
+                    Save Module
+                </button>
+</div>
+</header>
+<!-- Unsaved Changes Bar -->
+<div class="bg-tertiary-fixed text-on-tertiary-fixed px-xl py-sm flex items-center gap-sm text-body-sm font-body-sm">
+<span class="material-symbols-outlined text-[16px]" data-icon="warning">warning</span>
+            You have unsaved changes.
+        </div>
+<!-- Form Content -->
+<div class="p-xl max-w-4xl mx-auto w-full">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-xl shadow-[0_4px_6px_-1px_rgba(0,0,0,0.05),_0_2px_4px_-1px_rgba(0,0,0,0.03)]">
+<h3 class="text-headline-md font-headline-md text-on-surface mb-lg border-b border-outline-variant pb-sm">Module Configuration</h3>
+<form class="flex flex-col gap-xl">
+<!-- Row 1: Module Name & Platform -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+<!-- Module Name (Error State) -->
+<div class="flex flex-col gap-xs">
+<label class="text-label-mono font-label-mono text-on-surface flex items-center gap-xs">
+                                Module Name <span class="text-error">*</span>
+</label>
+<input class="h-[36px] px-sm bg-surface-bright border-error focus:ring-2 focus:ring-error focus:border-error rounded-DEFAULT text-body-sm font-body-sm text-on-surface w-full" placeholder="e.g. Auth-Gateway-01" type="text" value=""/>
+<div class="text-body-sm font-body-sm text-error flex items-center gap-xs mt-1">
+<span class="material-symbols-outlined text-[14px]">error</span>
+                                Module Name is required.
+                            </div>
+</div>
+<!-- Platform -->
+<div class="flex flex-col gap-xs">
+<label class="text-label-mono font-label-mono text-on-surface flex items-center gap-xs">
+                                Platform
+                            </label>
+<div class="relative">
+<select class="h-[36px] px-sm pl-md pr-xl bg-surface-bright border-outline focus:ring-2 focus:ring-surface-tint focus:border-surface-tint rounded-DEFAULT text-body-sm font-body-sm text-on-surface w-full appearance-none bg-none">
+<option>Web</option>
+<option>Game</option>
+<option>Mobile</option>
+<option>Backend</option>
+<option>Data</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-outline-variant pointer-events-none text-[20px]">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Row 2: Owner & Routing -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+<!-- Owner/Team -->
+<div class="flex flex-col gap-xs">
+<label class="text-label-mono font-label-mono text-on-surface flex items-center gap-xs">
+                                Owner/Team
+                            </label>
+<input class="h-[36px] px-sm bg-surface-bright border-outline focus:ring-2 focus:ring-surface-tint focus:border-surface-tint rounded-DEFAULT text-body-sm font-body-sm text-on-surface w-full" placeholder="e.g. Core Services Team" type="text" value="Infrastructure Squad Alpha"/>
+</div>
+<!-- Failure Routing Target -->
+<div class="flex flex-col gap-xs">
+<label class="text-label-mono font-label-mono text-on-surface flex items-center gap-xs">
+                                Failure Routing Target
+                            </label>
+<input class="h-[36px] px-sm bg-surface-bright border-outline focus:ring-2 focus:ring-surface-tint focus:border-surface-tint rounded-DEFAULT text-body-sm font-body-sm text-on-surface w-full" placeholder="Enter target ID or URL" type="text" value="fallback-node-dr-eu-west"/>
+</div>
+</div>
+<!-- Row 3: Recovery Strategy -->
+<div class="flex flex-col gap-xs">
+<label class="text-label-mono font-label-mono text-on-surface flex items-center gap-xs">
+                            Recovery Strategy
+                        </label>
+<textarea class="p-sm bg-surface-bright border-outline focus:ring-2 focus:ring-surface-tint focus:border-surface-tint rounded-DEFAULT text-body-sm font-body-sm text-on-surface w-full resize-y" placeholder="Describe the automated or manual recovery steps..." rows="4">Initiate automated failover to DR region within 30 seconds. If metrics do not stabilize after 2 minutes, page on-call engineer.</textarea>
+</div>
+</form>
+</div>
+<!-- Metadata Footer -->
+<div class="mt-lg text-metadata font-metadata text-on-surface-variant flex justify-between items-center px-sm">
+<span>Last modified: 2 minutes ago by Current User</span>
+<span>Record ID: pending</span>
+</div>
+</div>
+</main>
+</body></html>
